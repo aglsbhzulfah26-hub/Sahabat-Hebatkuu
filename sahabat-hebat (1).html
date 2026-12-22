@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sahabat Hebat – Layanan Konseling Digital SD</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eaf6ff;--ink:#1f3a4d;--blue:#2e86de;--sun:#ffc93c;--mint:#2bb98a;--rose:#ff7a8a;--card:#fff;--line:#bcdcf5}
+*{box-sizing:border-box}
+body{margin:0;font-family:Nunito,system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
+h1,h2,h3,.btn,.cat{font-family:'Baloo 2',Nunito,sans-serif}
+.wrap{max-width:860px;margin:0 auto;padding:0 16px 40px}
+header{background:var(--blue);color:#fff;text-align:center;padding:22px 16px 18px;border-bottom:8px solid var(--sun);border-radius:0 0 28px 28px}
+header h1{margin:0;font-size:2.4rem;letter-spacing:.04em;cursor:pointer}
+header p{margin:2px 0 12px;font-size:1.05rem}
+nav{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+nav button{background:#fff;color:var(--blue);border:0;border-radius:99px;padding:8px 18px;font:700 .95rem 'Baloo 2';cursor:pointer}
+nav button:hover{background:var(--sun);color:var(--ink)}
+.card{background:var(--card);border:3px solid var(--line);border-radius:22px;padding:20px;margin-top:18px}
+label.f{display:block;font-weight:700;margin-bottom:6px}
+input[type=text],input[type=password],textarea,select{width:100%;font:inherit;padding:10px 12px;border:2px solid var(--line);border-radius:12px;background:#fff;color:var(--ink)}
+textarea{min-height:64px;resize:vertical}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.kelas{display:flex;gap:12px}
+.kelas label{flex:1;text-align:center;border:2px solid var(--line);border-radius:14px;padding:10px;font-weight:700;cursor:pointer}
+.kelas input{margin-right:6px}
+.kelas label:has(input:checked){background:var(--sun);border-color:var(--sun)}
+.row{display:grid;grid-template-columns:2fr 1fr;gap:14px}
+@media(max-width:560px){.row{grid-template-columns:1fr}}
+h2.pick{text-align:center;margin:26px 0 4px;font-size:1.3rem}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+@media(max-width:560px){.grid{grid-template-columns:repeat(2,1fr)}}
+.cat{border:0;border-radius:20px;padding:16px 8px;font-size:1.15rem;color:#fff;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;box-shadow:0 5px 0 rgba(0,0,0,.18)}
+.cat span{font-size:2rem}
+.cat:active{transform:translateY(3px);box-shadow:0 2px 0 rgba(0,0,0,.18)}
+.help{background:#fff4d6;border:3px dashed var(--sun);border-radius:22px;padding:16px 20px;margin-top:22px;text-align:center}
+.help h3{margin:0 0 4px}
+.btn{background:var(--blue);color:#fff;border:0;border-radius:99px;padding:10px 24px;font-size:1.05rem;cursor:pointer}
+.btn.alt{background:#fff;color:var(--blue);border:2px solid var(--blue)}
+.btn.mint{background:var(--mint)}
+.btn.red{background:var(--rose)}
+.err{color:#c0392b;font-weight:700;margin:8px 0 0;min-height:1.2em}
+.calm{background:#e6f9f1;border:3px solid #a9e5cf;border-radius:22px;padding:16px;text-align:center;margin-top:16px}
+.calm p{margin:6px 0}
+.orb{width:84px;height:84px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#bff3e0,var(--mint));margin:12px auto}
+.go .orb{animation:br 8s ease-in-out infinite}
+@keyframes br{0%,100%{transform:scale(.8)}50%{transform:scale(1.35)}}
+@media(prefers-reduced-motion:reduce){.go .orb{animation:none}}
+.q{margin:14px 0}
+.q b{display:block;margin-bottom:5px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opts label{border:2px solid var(--line);border-radius:99px;padding:6px 14px;cursor:pointer}
+.opts label:has(input:checked){background:var(--blue);border-color:var(--blue);color:#fff}
+.opts input{position:absolute;opacity:0}
+.opts label:has(input:focus-visible){outline:3px solid var(--sun)}
+h3.sec{margin:22px 0 0;color:var(--blue)}
+.tag{display:inline-block;background:var(--rose);color:#fff;border-radius:99px;padding:1px 10px;font-size:.85rem;font-weight:700}
+details{border:2px solid var(--line);border-radius:14px;padding:10px 14px;margin:10px 0;background:#fff}
+summary{cursor:pointer;font-weight:700}
+.ans{margin:6px 0;padding-left:10px;border-left:4px solid var(--sun)}
+.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:12px 0}
+.bar select{width:auto}
+footer{text-align:center;font-size:.9rem;margin-top:30px}
+footer a{color:var(--blue);cursor:pointer;text-decoration:underline}
+
+body{background:var(--bg) radial-gradient(circle at 8% 12%,#fff 0 26px,transparent 27px),radial-gradient(circle at 14% 12%,#fff 0 20px,transparent 21px),radial-gradient(circle at 92% 30%,#fff 0 28px,transparent 29px),radial-gradient(circle at 86% 30%,#fff 0 20px,transparent 21px);background-attachment:fixed}
+.m{display:inline-block;width:64px;height:64px;font-style:normal}
+.m svg{width:100%;height:100%}
+.m.big{width:96px;height:96px;flex:none}
+.hd{display:flex;align-items:center;justify-content:center;gap:12px}
+.hd .m{width:70px;height:70px}
+@media(max-width:560px){.hd .m{width:44px;height:44px}header h1{font-size:1.7rem}}
+.hero{display:flex;align-items:center;gap:14px;margin-top:18px}
+.bubble{position:relative;background:#fff;border:3px solid var(--line);border-radius:20px;padding:12px 16px;font-weight:700}
+.bubble::before{content:"";position:absolute;left:-12px;top:26px;border:10px solid transparent;border-right-color:var(--line);border-left:0}
+.cat .m{width:68px;height:68px}
+.calm .m.big{margin-bottom:4px}
+</style>
+</head>
+<body>
+<header>
+  <div class="hd"><i class="m" data-a="bear:#c98b5a"></i><h1 onclick="show('v-home')">SAHABAT HEBAT</h1><i class="m" data-a="rabbit:#f4f4f4"></i></div>
+  <p>Tempat aman bagimu untuk bercerita dan meminta bantuan.</p>
+  <nav>
+    <button onclick="show('v-about')">Tentang Layanan</button>
+    <button onclick="show('v-priv')">Privasi dan Keamanan</button>
+  </nav>
+</header>
+<main class="wrap">
+
+<section class="v" id="v-home">
+  <div class="hero"><i class="m big" data-a="cat:#ffb347"></i><div class="bubble">Halo, teman! Aku Hebi 🌈 Di sini kamu boleh cerita apa saja. Ayo isi namamu dulu, lalu pilih yang ingin kamu ceritakan.</div></div>
+  <div class="card">
+    <div class="row">
+      <div><label class="f" for="nama">Nama kamu</label><input type="text" id="nama" maxlength="60" placeholder="Tulis namamu di sini" autocomplete="off"></div>
+      <div><span class="f" style="display:block;font-weight:700;margin-bottom:6px">Kelas</span>
+        <div class="kelas"><label><input type="radio" name="kelas" value="4">4</label><label><input type="radio" name="kelas" value="5">5</label></div></div>
+    </div>
+    <p class="err" id="homeErr" role="alert"></p>
+  </div>
+  <h2 class="pick">PILIH HAL YANG INGIN KAMU BICARAKAN</h2>
+  <div class="grid" id="cats"></div>
+  <div class="help">
+    <h3>Butuh bantuan sekarang?</h3>
+    <p>Ceritakan kepada guru BK atau orang dewasa yang kamu percaya. Kalau kamu merasa tidak aman, jangan menunggu. Langsung cari orang dewasa terdekat.</p>
+    <button class="btn" onclick="show('v-contact')">Cara bertemu guru BK</button>
+  </div>
+</section>
+
+<section class="v" id="v-about" hidden>
+  <div class="card"><h2>Tentang Layanan</h2>
+    <p><b>Sahabat Hebat</b> adalah tempat untuk bercerita dan meminta bantuan. Di sini kamu bisa memberi tahu guru BK tentang belajar, perasaan, teman, guru, atau keluarga.</p>
+    <p>Sahabat Hebat <b>tidak menggantikan</b> bertemu langsung dengan guru BK. Jawabanmu tidak untuk menilai kamu pintar atau tidak, atau baik atau buruk.</p>
+    <p>Kamu boleh melewati pertanyaan yang tidak ingin dijawab.</p>
+    <button class="btn" onclick="show('v-home')">Kembali ke beranda</button></div>
+</section>
+
+<section class="v" id="v-priv" hidden>
+  <div class="card"><h2>Privasi dan Keamanan</h2>
+    <p>Yang kami simpan: namamu, kelasmu, dan jawabanmu. Hanya guru BK yang boleh membacanya.</p>
+    <p>Teman-temanmu tidak bisa melihat jawabanmu.</p>
+    <p><b>Penting:</b> ceritamu dijaga. Tetapi kalau kamu atau orang lain dalam bahaya, dipukul, atau di-bully dengan parah, guru perlu tahu supaya bisa menolong agar kamu aman.</p>
+    <p>Kalau kamu merasa tidak aman, langsung bicara kepada guru atau orang dewasa yang kamu percaya.</p>
+    <button class="btn" onclick="show('v-home')">Kembali ke beranda</button></div>
+</section>
+
+<section class="v" id="v-contact" hidden>
+  <div class="card"><h2>Cara menghubungi guru BK/konselor</h2>
+    <p>1. Datang ke ruang BK pada jam layanan sekolah.</p>
+    <p>2. Minta wali kelas atau guru yang kamu percaya mengantarmu.</p>
+    <p>3. Ceritakan kepada orang tua atau orang dewasa tepercaya, lalu minta mereka menemanimu bertemu guru BK.</p>
+    <p><b>Jika kamu merasa tidak aman sekarang, segera cari orang dewasa terdekat. Jangan menunggu balasan dari website ini.</b></p>
+    <button class="btn" onclick="show('v-home')">Kembali ke beranda</button></div>
+</section>
+
+<section class="v" id="v-cat" hidden>
+  <div class="card"><h2 id="cTitle"></h2><p id="cGoal"></p>
+    <p>Halo, <b id="cName"></b> (kelas <span id="cKls"></span>). Pertanyaan ini membantu kami tahu bantuan apa yang kamu perlukan. Jawab sesuai perasaanmu, ya. Kamu boleh tidak menjawab pertanyaan yang ingin kamu lewati.</p>
+    <div class="calm" id="calm">
+      <i class="m big" id="cMas"></i><h3 style="margin:0">Tenangkan dirimu dulu 🌿</h3>
+      <p id="cTip"></p>
+      <div class="orb"></div>
+      <p id="breathTxt" aria-live="polite">Tekan tombol untuk latihan napas</p>
+      <button class="btn mint" id="breathBtn" type="button">Mulai tarik napas</button>
+    </div>
+    <h3 class="sec">Ceritakan dengan katamu sendiri ✏️</h3>
+    <div id="qOpen"></div>
+    <h3 class="sec">Pilih yang paling mirip denganmu 👆</h3>
+    <div id="qClosed"></div>
+    <h3 class="sec">Satu pertanyaan terakhir 🌟</h3>
+    <div class="q"><b>Apakah kamu membutuhkan pendampingan lebih lanjut?</b><small style="display:block;margin-bottom:6px">(Artinya: kamu ingin ditemani dan dibantu oleh guru BK.)</small>
+      <div class="opts"><label><input type="radio" name="butuh" value="Ya">Ya</label><label><input type="radio" name="butuh" value="Tidak">Tidak</label></div></div>
+    <p class="err" id="catErr" role="alert"></p>
+    <button class="btn" id="kirim">Kirim</button>
+    <button class="btn alt" onclick="show('v-home')">Kembali ke menu</button>
+  </div>
+</section>
+
+<section class="v" id="v-done" hidden>
+  <div class="card" style="text-align:center"><i class="m big" data-a="bear:#c98b5a"></i><h2>Terima kasih sudah bercerita 💛</h2>
+    <p>Jawabanmu sudah terkirim. Kamu hebat karena berani bercerita!</p>
+    <p id="doneHelp"></p>
+    <div class="orb" style="animation:none"></div>
+    <p>Tarik napas pelan… hembuskan perlahan. Kamu tidak sendirian.</p>
+    <button class="btn" onclick="show('v-home')">Kembali ke beranda</button></div>
+</section>
+
+<section class="v" id="v-login" hidden>
+  <div class="card" style="max-width:420px;margin-inline:auto"><h2>Masuk Admin</h2>
+    <p>Khusus guru BK/konselor yang berwenang.</p>
+    <div class="q"><label class="f" for="u">Username</label><input type="text" id="u" autocomplete="username"></div>
+    <div class="q"><label class="f" for="pw">Password</label><input type="password" id="pw" autocomplete="current-password"></div>
+    <p class="err" id="lgErr" role="alert"></p>
+    <button class="btn" id="lgBtn">Masuk</button>
+    <button class="btn alt" onclick="show('v-home')">Batal</button></div>
+</section>
+
+<section class="v" id="v-admin" hidden>
+  <div class="card"><h2>Jawaban Siswa</h2>
+    <p id="stat"></p>
+    <div class="bar">
+      <select id="fKat" aria-label="Filter kategori"><option value="">Semua kategori</option></select>
+      <select id="fKls" aria-label="Filter kelas"><option value="">Semua kelas</option><option>4</option><option>5</option></select>
+      <label><input type="checkbox" id="fButuh"> Hanya yang butuh pendampingan</label>
+    </div>
+    <div class="bar">
+      <button class="btn mint" id="csv">Unduh CSV</button>
+      <button class="btn red" id="hapus">Hapus semua</button>
+      <button class="btn alt" id="keluar">Keluar</button>
+    </div>
+    <div id="list"></div></div>
+</section>
+
+</main>
+<footer><a id="adm">Masuk Admin</a></footer>
+
+<script>
+const ADMIN={u:'admin',p:'Sahabat2026'};
+const SK=['Tidak Pernah','Kadang-kadang','Sering','Selalu'];
+const C=[
+{n:'Belajar',an:'bear:#c98b5a',col:'#2e86de',t:'Akademik',g:'Yuk, cari tahu bantuan belajar apa yang kamu perlukan.',tip:'Kalau belajar terasa sulit, itu wajar kok. Coba bagi tugas jadi bagian kecil, istirahat 5 menit, lalu lanjut lagi. Kamu boleh bertanya kepada guru.',
+o:['Pelajaran apa yang paling sulit buatmu sekarang?','Kalau kamu belum paham pelajaran, biasanya kamu melakukan apa?','Kamu ingin dibantu apa supaya belajar jadi lebih mudah?','Apakah di kelas atau di rumah kamu bisa belajar dengan tenang?','Apa yang membuat PR atau tugasmu terasa sulit?'],
+p:['Aku sulit paham pelajaran tertentu.','Aku susah fokus waktu belajar.','Aku suka menunda mengerjakan tugas.','Aku butuh bantuan mengatur waktu belajar.','Aku merasa takut atau cemas kalau ada ulangan.']},
+{n:'Perasaan & Kebiasaan',an:'cat:#ffb347',col:'#e56b9a',t:'Nonakademik',g:'Yuk, ceritakan perasaanmu supaya kami bisa membantu.',tip:'Semua perasaan boleh kamu rasakan. Letakkan tangan di dada, tarik napas pelan-pelan, lalu bilang dalam hati: "Aku sedang merasa ...".',
+o:['Apa yang membuatmu tidak nyaman di sekolah akhir-akhir ini?','Kalau kamu sedih, marah, atau takut, biasanya kamu melakukan apa?','Siapa yang paling enak kamu ajak bercerita?','Apa yang paling sering membuat hatimu terasa berat?','Seminggu ini, perasaanmu di sekolah seperti apa?'],
+p:['Aku sulit tenang kalau sedang marah.','Aku kurang percaya diri di saat tertentu.','Aku sulit bilang perasaanku kepada orang lain.','Aku ingin belajar mengatur perasaanku.','Aku sering merasa capek atau malas tanpa alasan.']},
+{n:'Minat & Bakat',an:'rabbit:#f4f4f4',col:'#e79a00',t:'Minat dan Bakat',g:'Yuk, kenali kegiatan yang kamu suka dan hal yang ingin kamu bisa.',tip:'Mencoba hal baru itu seru, salah pun tidak apa-apa. Tarik napas, lalu bayangkan kegiatan yang membuatmu senang.',
+o:['Kegiatan apa yang paling kamu suka di sekolah atau di rumah?','Kamu ingin bisa apa tahun ini?','Siapa yang membuatmu semangat menekuni hobimu?','Apa yang membuatmu belum bisa ikut kegiatan yang kamu suka?','Apa yang bisa membantumu ikut kegiatan ekstrakurikuler pilihanmu?'],
+p:['Aku senang mencoba hal baru.','Aku punya kegiatan yang ingin aku tekuni.','Aku senang membuat karya atau menciptakan sesuatu.','Aku mendapat kesempatan melakukan hal yang aku suka.','Aku ingin ikut lomba atau acara bakat di sekolah.']},
+{n:'Guru',an:'bear:#e8b86d',col:'#2bb98a',t:'Masalah dengan Guru',g:'Yuk, ceritakan kalau ada yang sulit saat berbicara dengan guru.',tip:'Kamu boleh bertanya dengan sopan. Tarik napas dulu, lalu tulis apa yang ingin kamu sampaikan kepada gurumu.',
+o:['Bagaimana perasaanmu saat belajar bersama gurumu?','Apakah kamu berani bertanya kalau belum paham? Kenapa?','Pernahkah kamu bingung dengan cara guru menjelaskan? Ceritakan, ya!','Kamu ingin berbicara dengan guru menjadi seperti apa?','Apa yang perlu guru ketahui tentang dirimu?'],
+p:['Aku nyaman bertanya kepada guru.','Aku merasa guru mendengarkan pendapatku.','Aku takut bilang kesulitanku kepada guru.','Aku butuh bantuan untuk bercerita kepada guru.','Aku merasa guru kurang adil kepadaku.']},
+{n:'Teman Sebaya',an:'cat:#f2f2f2',col:'#8e5fd6',t:'Teman Sebaya',g:'Yuk, ceritakan tentang teman-temanmu dan rasa aman di sekolah.',tip:'Kamu berhak merasa aman. Kalau ada yang menyakitimu, ceritakan kepada guru atau orang dewasa yang kamu percaya. Itu bukan mengadu, itu berani.',
+o:['Bagaimana pertemananmu di sekolah?','Kalau kamu dan temanmu beda pendapat, kamu melakukan apa?','Pernahkah kamu melihat atau mengalami teman yang mengejek atau menyakiti? Ceritakan, ya!','Apa yang kamu perlukan supaya merasa aman dan diterima di sekolah?','Siapa teman dekat yang menolongmu saat kamu kesulitan?'],
+p:['Aku merasa diterima oleh teman-teman di kelas.','Aku berani menyampaikan pendapat saat berdiskusi dengan teman.','Aku sulit berbaikan setelah bertengkar dengan teman.','Aku merasa aman di sekolah.','Aku pernah merasa dijauhi oleh teman-teman.']},
+{n:'Keluarga',an:'rabbit:#ffd9b0',col:'#e8622c',t:'Keluarga',g:'Yuk, ceritakan bantuan apa yang kamu perlukan di rumah.',tip:'Kamu tidak sendirian. Pilih satu orang dewasa yang kamu percaya, lalu ceritakan pelan-pelan.',
+o:['Apakah ada tempat nyaman di rumah untuk belajar atau istirahat?','Kalau kamu kesulitan, kamu ingin keluargamu membantu dengan cara apa?','Siapa orang dewasa di rumah yang kamu percaya?','Apakah ada hal di rumah yang membuatmu sedih atau tertekan? Ceritakan, ya!','Bagaimana kamu dan orang tuamu biasanya mengobrol di rumah?'],
+p:['Aku nyaman bercerita kepada keluargaku atau orang dewasa yang kupercaya.','Aku dibantu keluarga saat sulit belajar.','Aku sulit bilang perasaanku kepada keluarga.','Aku butuh seseorang yang mau mendengarkan ceritaku.','Suasana di rumahku terasa tenang dan menyenangkan.']}
+];
+const $=s=>document.querySelector(s);
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const load=()=>{try{return JSON.parse(localStorage.getItem('sh_resp')||'[]')}catch(e){return[]}};
+const save=a=>localStorage.setItem('sh_resp',JSON.stringify(a));
+function show(id){document.querySelectorAll('.v').forEach(e=>e.hidden=e.id!==id);scrollTo(0,0);stopBreath()}
+
+
+function animal(t,f){
+ const e={bear:`<circle cx="18" cy="18" r="11" fill="${f}"/><circle cx="62" cy="18" r="11" fill="${f}"/><circle cx="18" cy="18" r="5" fill="#f7c9b0"/><circle cx="62" cy="18" r="5" fill="#f7c9b0"/>`,
+ cat:`<path d="M10 40 L14 6 L36 22Z M70 40 L66 6 L44 22Z" fill="${f}"/><path d="M16 30 L18 14 L28 22Z M64 30 L62 14 L52 22Z" fill="#ffb3c1"/>`,
+ rabbit:`<ellipse cx="26" cy="14" rx="8" ry="20" fill="${f}"/><ellipse cx="54" cy="14" rx="8" ry="20" fill="${f}"/><ellipse cx="26" cy="15" rx="4" ry="14" fill="#ffb3c1"/><ellipse cx="54" cy="15" rx="4" ry="14" fill="#ffb3c1"/>`}[t];
+ return `<svg viewBox="0 0 80 80" aria-hidden="true">${e}<circle cx="40" cy="48" r="28" fill="${f}" stroke="#1f3a4d" stroke-width="1.5"/><ellipse cx="40" cy="57" rx="15" ry="11" fill="#fff" opacity=".8"/><circle cx="29" cy="44" r="4.5" fill="#222"/><circle cx="51" cy="44" r="4.5" fill="#222"/><circle cx="30.5" cy="42.5" r="1.6" fill="#fff"/><circle cx="52.5" cy="42.5" r="1.6" fill="#fff"/><circle cx="19" cy="54" r="5" fill="#ff9aa8" opacity=".7"/><circle cx="61" cy="54" r="5" fill="#ff9aa8" opacity=".7"/><ellipse cx="40" cy="52" rx="3.5" ry="2.5" fill="#222"/><path d="M33 57 Q40 65 47 57" stroke="#222" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg>`}
+function paint(x){const [t,f]=x.dataset.a.split(':');x.innerHTML=animal(t,f)}
+document.querySelectorAll('.m[data-a]').forEach(paint);
+
+/* Beranda */
+C.forEach((c,i)=>{const b=el('button','cat');b.style.background=c.col;const m=el('i','m');m.dataset.a=c.an;paint(m);b.append(m,c.n);b.onclick=()=>openCat(i);$('#cats').append(b)});
+let cur=0,timer=null;
+function openCat(i){
+  const nama=$('#nama').value.trim(),k=document.querySelector('input[name=kelas]:checked');
+  if(!nama||!k){$('#homeErr').textContent='Tulis namamu dan pilih kelas 4 atau 5 dulu, ya.';(!nama?$('#nama'):document.querySelector('.kelas input')).focus();return}
+  $('#homeErr').textContent='';cur=i;const c=C[i];
+  $('#cTitle').textContent=c.n;$('#cMas').dataset.a=c.an;paint($('#cMas'));$('#cGoal').textContent=c.g;$('#cName').textContent=nama;$('#cKls').textContent=k.value;$('#cTip').textContent=c.tip;
+  const qo=$('#qOpen');qo.textContent='';
+  c.o.forEach((q,j)=>{const d=el('div','q');const l=el('label','',(j+1)+'. '+q);l.htmlFor='o'+j;l.style.fontWeight='700';l.style.display='block';const t=el('textarea');t.id='o'+j;t.maxLength=600;t.placeholder='Ketik jawabanmu (boleh dikosongkan)';d.append(l,t);qo.append(d)});
+  const qc=$('#qClosed');qc.textContent='';
+  c.p.forEach((q,j)=>{const d=el('div','q');d.append(el('b','',(j+1)+'. '+q));const o=el('div','opts');o.setAttribute('role','radiogroup');
+    SK.forEach(s=>{const l=el('label');const r=el('input');r.type='radio';r.name='p'+j;r.value=s;l.append(r,s);o.append(l)});d.append(o);qc.append(d)});
+  document.querySelectorAll('input[name=butuh]').forEach(r=>r.checked=false);
+  $('#catErr').textContent='';show('v-cat');
+}
+
+/* Latihan napas */
+const bb=$('#breathBtn');
+function stopBreath(){clearInterval(timer);timer=null;$('#calm').classList.remove('go');bb.textContent='Mulai tarik napas';$('#breathTxt').textContent='Tekan tombol untuk latihan napas'}
+bb.onclick=()=>{
+  if(timer){stopBreath();return}
+  $('#calm').classList.add('go');bb.textContent='Berhenti';let a=true;
+  const tick=()=>{$('#breathTxt').textContent=a?'Tarik napas pelan… 😌':'Hembuskan perlahan… 🍃';a=!a};
+  tick();timer=setInterval(tick,4000);
+};
+
+/* Kirim */
+$('#kirim').onclick=()=>{
+  const c=C[cur],p=[];
+  for(let j=0;j<c.p.length;j++){const r=document.querySelector('input[name=p'+j+']:checked');if(!r){$('#catErr').textContent='Pilih jawaban untuk pernyataan nomor '+(j+1)+'.';return}p.push(r.value)}
+  const b=document.querySelector('input[name=butuh]:checked');
+  if(!b){$('#catErr').textContent='Jawab dulu: apakah kamu membutuhkan pendampingan lebih lanjut?';return}
+  const o=c.o.map((q,j)=>$('#o'+j).value.trim());
+  const a=load();
+  a.unshift({id:Date.now(),waktu:new Date().toLocaleString('id-ID'),nama:$('#nama').value.trim(),kelas:document.querySelector('input[name=kelas]:checked').value,kat:c.t,o,p,butuh:b.value});
+  save(a);
+  $('#doneHelp').textContent=b.value==='Ya'?'Kamu ingin ditemani. Guru BK akan membantumu. Kamu juga boleh langsung menemui guru BK atau orang dewasa yang kamu percaya.':'Kalau nanti kamu ingin bercerita lagi, kamu boleh kembali ke sini atau menemui guru BK.';
+  show('v-done');
+};
+
+/* Admin */
+const adm=()=>sessionStorage.getItem('sh_admin')==='1';
+$('#adm').onclick=()=>{adm()?renderAdmin():show('v-login')};
+$('#lgBtn').onclick=()=>{
+  if($('#u').value.trim()===ADMIN.u&&$('#pw').value===ADMIN.p){sessionStorage.setItem('sh_admin','1');$('#pw').value='';$('#lgErr').textContent='';renderAdmin()}
+  else $('#lgErr').textContent='Username atau password salah.';
+};
+$('#pw').addEventListener('keydown',e=>{if(e.key==='Enter')$('#lgBtn').click()});
+$('#keluar').onclick=()=>{sessionStorage.removeItem('sh_admin');show('v-home')};
+C.forEach(c=>{const o=el('option','',c.t);o.value=c.t;$('#fKat').append(o)});
+['fKat','fKls','fButuh'].forEach(i=>$('#'+i).onchange=()=>renderAdmin(true));
+$('#hapus').onclick=()=>{if(confirm('Hapus SEMUA jawaban siswa? Tindakan ini tidak bisa dibatalkan.')){save([]);renderAdmin(true)}};
+$('#csv').onclick=()=>{
+  const q=s=>'"'+String(s).replace(/"/g,'""')+'"',rows=[['Waktu','Nama','Kelas','Kategori','Butuh pendampingan','Pertanyaan terbuka','Pernyataan']];
+  load().forEach(r=>rows.push([r.waktu,r.nama,r.kelas,r.kat,r.butuh,r.o.join(' | '),r.p.join(' | ')]));
+  const u=URL.createObjectURL(new Blob(['\ufeff'+rows.map(r=>r.map(q).join(',')).join('\n')],{type:'text/csv'}));
+  const a=el('a');a.href=u;a.download='jawaban-sahabat-hebat.csv';a.click();URL.revokeObjectURL(u);
+};
+function renderAdmin(keep){
+  if(!adm()){show('v-login');return}
+  const all=load(),k=$('#fKat').value,kl=$('#fKls').value,bt=$('#fButuh').checked;
+  const f=all.filter(r=>(!k||r.kat===k)&&(!kl||r.kelas===kl)&&(!bt||r.butuh==='Ya'));
+  $('#stat').textContent='Total '+all.length+' jawaban · ditampilkan '+f.length+' · butuh pendampingan: '+all.filter(r=>r.butuh==='Ya').length;
+  const L=$('#list');L.textContent='';
+  if(!f.length)L.append(el('p','','Belum ada jawaban yang cocok.'));
+  f.forEach(r=>{
+    const d=el('details'),s=el('summary','',r.nama+' · kelas '+r.kelas+' · '+r.kat+' · '+r.waktu+' ');
+    if(r.butuh==='Ya')s.append(el('span','tag','Butuh pendampingan'));
+    d.append(s);
+    const c=C.find(x=>x.t===r.kat);
+    d.append(el('h4','','Pertanyaan terbuka'));
+    r.o.forEach((a,j)=>{const w=el('div','ans');w.append(el('b','',c.o[j]),el('br'),el('span','',a||'(tidak diisi)'));d.append(w)});
+    d.append(el('h4','','Pernyataan'));
+    r.p.forEach((a,j)=>{const w=el('div','ans');w.append(el('span','',c.p[j]+' → '),el('b','',a));d.append(w)});
+    d.append(el('p','','Butuh pendampingan lebih lanjut: '+r.butuh));
+    const x=el('button','btn red','Hapus');x.style.marginTop='6px';x.onclick=()=>{if(confirm('Hapus jawaban ini?')){save(load().filter(z=>z.id!==r.id));renderAdmin(true)}};d.append(x);
+    L.append(d);
+  });
+  if(!keep)show('v-admin');
+}
+</script>
+</body>
+</html>
